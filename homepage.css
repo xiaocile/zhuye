@@ -1,6 +1,39 @@
 @font-face {
     font-family: 'ZhuziFont';
     src: url('zhuzi-font.woff2') format('woff2');
+    font-display: swap;
+}
+
+/* ===== 动画关键帧 ===== */
+@-webkit-keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@-webkit-keyframes fadeInDown {
+    from { opacity: 0; -webkit-transform: translate3d(0, -40%, 0); transform: translate3d(0, -40%, 0); }
+    to   { opacity: 1; -webkit-transform: none; transform: none; }
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translate3d(0, -40%, 0); }
+    to   { opacity: 1; transform: none; }
+}
+@-webkit-keyframes flipInX {
+    from { -webkit-transform: perspective(400px) rotateX(90deg); opacity: 0; }
+    40%  { -webkit-transform: perspective(400px) rotateX(-20deg); }
+    60%  { -webkit-transform: perspective(400px) rotateX(10deg); opacity: 1; }
+    80%  { -webkit-transform: perspective(400px) rotateX(-5deg); }
+    to   { -webkit-transform: perspective(400px); }
+}
+@keyframes flipInX {
+    from { transform: perspective(400px) rotateX(90deg); opacity: 0; }
+    40%  { transform: perspective(400px) rotateX(-20deg); }
+    60%  { transform: perspective(400px) rotateX(10deg); opacity: 1; }
+    80%  { transform: perspective(400px) rotateX(-5deg); }
+    to   { transform: perspective(400px); }
 }
 
 * {
@@ -11,6 +44,7 @@ body {
     text-align: center;
     background-color: #ffffff;
     font-family: 'ZhuziFont', sans-serif;
+    line-height: 1.5;
 }
 img.smaller {
     width: 198px;
@@ -18,8 +52,11 @@ img.smaller {
     max-width: 250px;
     animation: flipInX 4s;
     -webkit-animation: flipInX 4s;
+    -webkit-backface-visibility: visible !important;
+    backface-visibility: visible !important;
 }
 .logo {
+    display: inline-block;
     font-size: 2em;
     white-space: normal;
     word-wrap: break-word;
