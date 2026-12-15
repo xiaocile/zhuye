@@ -36,13 +36,24 @@
     to   { transform: perspective(400px); }
 }
 
+/* ===== 颜色变量(浅色默认,深色见文件末尾) ===== */
+:root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --text: #000000;
+    --logo-text: #232323;
+    --input-text: #426ab3;
+    --bar-bg: rgba(255, 255, 255, .100);
+    --bar-shadow: rgba(70, 70, 40, .255);
+}
+
 * {
     padding: 0;
     margin: 0;
 }
 body {
     text-align: center;
-    background-color: #ffffff;
+    background-color: var(--bg);
     font-family: 'ZhuziFont', sans-serif;
     line-height: 1.5;
 }
@@ -61,7 +72,7 @@ img.smaller {
     white-space: normal;
     word-wrap: break-word;
     text-decoration: none;
-    color: #232323;
+    color: var(--logo-text);
     cursor: pointer;
     font-family: 'ZhuziFont', sans-serif;
 }
@@ -72,7 +83,7 @@ img.smaller {
     border: none;
     outline: 0;
     font-size: 18px;
-    color: #426ab3;
+    color: var(--input-text);
     padding: 0 20px;
     border-radius: 50px;
     font-family: 'ZhuziFont', sans-serif;
@@ -88,10 +99,10 @@ span {
     vertical-align: middle;
 }
 .search_bar {
-    box-shadow: 0 0 18px rgba(70, 70, 40, .255);
+    box-shadow: 0 0 18px var(--bar-shadow);
     -webkit-animation: fadeIn 2.5s;
     animation: fadeIn 2.5s;
-    background-color: rgba(255, 255, 255, .100);
+    background-color: var(--bar-bg);
     border-radius: 25px;
     display: table;
     vertical-align: middle;
@@ -134,7 +145,7 @@ span {
     top: 0;
 }
 .url {
-    color: #000;
+    color: var(--text);
     height: 1.5em;
     line-height: 1.5em;
     width: 72px;
@@ -170,4 +181,24 @@ span {
     height: 100%;
     border: none;
     overflow: auto;
+}
+
+/* ===== 深色模式:跟随系统设置 ===== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #18181b;
+        --text: #e4e4e7;
+        --logo-text: #e4e4e7;
+        --input-text: #9db8ee;
+        --bar-bg: #27272a;
+        --bar-shadow: rgba(0, 0, 0, .55);
+    }
+    /* Logo 是黑色墨迹的透明 GIF,深色背景上反色显示(hue-rotate 保住红色) */
+    img.smaller {
+        -webkit-filter: invert(1) hue-rotate(180deg);
+        filter: invert(1) hue-rotate(180deg);
+    }
+    .search_bar {
+        border: 1px solid #3f3f46;
+    }
 }
