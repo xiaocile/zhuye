@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
     <title>主页</title>
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <meta name="description" content="一个简单纯粹的导航网站。">
@@ -12,18 +15,12 @@
     <link rel="preload" href="zhuzi-font.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="homepage.css">
     <script>
-        var _hmt=_hmt||[];
-        (function(){
-            var hm=document.createElement("script");
-            hm.src="https://hm.baidu.com/hm.js?fafa48c9812cf9e721bde90f8a9a017e";
-            var s=document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm,s);
-        })();
-
         function search() {
-            if (document.getElementById("search_input").value != "") {
-                window.location.href = "https://www.google.com/search?q=" + document.getElementById("search_input").value;
-                document.getElementById("search_input").value = "";
+            var input = document.getElementById("search_input");
+            var q = input.value.trim();
+            if (q !== "") {
+                window.location.href = "https://www.google.com/search?q=" + encodeURIComponent(q);
+                input.value = "";
             }
             return false;
         }
